@@ -50,6 +50,8 @@ Dans un contexte où les descriptions textuelles peuvent être limitées, Fotol-
 
 ## Installation
 
+### Option 1: Installation Manuelle
+
 1. **Cloner le dépôt** :
 
    ```bash
@@ -80,6 +82,22 @@ Dans un contexte où les descriptions textuelles peuvent être limitées, Fotol-
    - Frontend : http://localhost:4200
    - API Backend : http://localhost:3000
    - Documentation API : http://localhost:3000/api-docs
+
+### Option 2: Utilisation de Docker
+
+Pour une installation simplifiée avec Docker :
+
+```bash
+docker compose up --build
+```
+
+Cela lancera :
+
+- Backend sur http://localhost:3000
+- Frontend sur http://localhost:4200
+- Base de données MySQL sur le port 3306
+
+Assurez-vous de configurer les variables d'environnement dans le docker-compose.yml si nécessaire.
 
 ## Utilisation
 
