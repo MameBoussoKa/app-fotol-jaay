@@ -1,0 +1,95 @@
+<div class="min-h-screen bg-gray-50 flex">
+  <!-- Sidebar -->
+  <div
+    [class]="isSidebarOpen ? 'w-64' : 'w-16'"
+    class="bg-gray-800 text-white transition-all duration-300 ease-in-out fixed inset-y-0 left-0 z-50"
+  >
+    <!-- Sidebar Header -->
+    <div class="flex items-center justify-between p-4 border-b border-gray-700">
+      <div [class]="isSidebarOpen ? 'block' : 'hidden'" class="flex items-center">
+        <i class="fas fa-cog text-xl mr-2"></i>
+        <span class="font-semibold text-lg">Admin</span>
+      </div>
+      <button (click)="toggleSidebar()" class="p-1 rounded-md hover:bg-gray-700 transition-colors">
+        <i
+          [class]="isSidebarOpen ? 'fas fa-chevron-left' : 'fas fa-chevron-right'"
+          class="text-sm"
+        ></i>
+      </button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="mt-8">
+      <div class="px-2 space-y-1">
+        @for (item of navigationItems; track item.href) {
+        <a
+          [routerLink]="item.href"
+          routerLinkActive="bg-gray-700"
+          [routerLinkActiveOptions]="{ exact: item.exact }"
+          class="group flex items-center px-2 py-2 text-sm font-medium rounded-md hover:bg-gray-700 transition-colors"
+        >
+          <i [class]="item.icon" class="mr-3 text-lg"></i>
+          <span
+            [class]="isSidebarOpen ? 'block' : 'hidden'"
+            class="transition-opacity duration-200"
+          >
+            {{ item.name }}
+          </span>
+        </a>
+        }
+      </div>
+    </nav>
+
+    <!-- Sidebar Footer -->
+    <div class="absolute bottom-0 left-0 right-0 p-4 border-t border-gray-700">
+      <button
+        (click)="logout()"
+        [class]="isSidebarOpen ? 'justify-start' : 'justify-center'"
+        class="w-full flex items-center px-2 py-2 text-sm font-medium rounded-md hover:bg-gray-700 transition-colors text-red-400 hover:text-red-300"
+      >
+        <i class="fas fa-sign-out-alt mr-3 text-lg"></i>
+        <span [class]="isSidebarOpen ? 'block' : 'hidden'" class="transition-opacity duration-200">
+          Déconnexion
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div
+    [class]="isSidebarOpen ? 'ml-64' : 'ml-16'"
+    class="flex-1 transition-all duration-300 ease-in-out"
+  >
+    <!-- Top Header -->
+    <header class="bg-white shadow-sm border-b">
+      <div class="px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center py-4">
+          <div class="flex items-center">
+            <button
+              (click)="toggleSidebar()"
+              class="md:hidden p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100"
+            >
+              <i class="fas fa-bars"></i>
+            </button>
+            <h1 class="ml-2 md:ml-0 text-2xl font-semibold text-gray-900">Espace Administration</h1>
+          </div>
+
+          <div class="flex items-center space-x-4">
+            <div class="text-right">
+              <p class="text-sm text-gray-500">Administrateur</p>
+              <p class="text-sm font-medium text-gray-900">admin@example.com</p>
+            </div>
+            <div class="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
+              <i class="fas fa-user text-gray-600"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <main class="flex-1">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

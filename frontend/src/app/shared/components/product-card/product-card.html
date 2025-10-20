@@ -1,0 +1,45 @@
+@if (product(); as p) {
+<div
+  class="card w-full bg-base-100 shadow-md border rounded-lg overflow-hidden relative h-96 cursor-pointer"
+  [routerLink]="['/product', p.id]"
+>
+  <figure class="w-full h-64 bg-base-200 flex items-center justify-center">
+    <img
+      [ngSrc]="p.photos[0].url || '/img-iphone.png'"
+      alt="{{ p.title }}"
+      class="object-cover w-full h-full"
+      width="320"
+      height="256"
+      ngOptimizedImage
+    />
+    @if (p.isVip) {
+    <span class="badge badge-warning absolute top-2 left-2">VIP</span>
+    }
+  </figure>
+  <div class="card-body p-4 flex flex-col justify-between h-full">
+    <div>
+      <h3 class="card-title text-lg font-bold text-primary mb-1">{{ p.title }}</h3>
+      <p class="text-xs text-base-content/70 mb-1">
+        Publié le {{ p.publishedAt | date : 'mediumDate' }}
+      </p>
+    </div>
+    <div class="flex gap-3 mt-1">
+      <button
+        class="btn btn-sm btn-outline btn-info flex items-center gap-1"
+        (click)="showPhone(p.sellerPhone)"
+      >
+        <ng-icon name="lucidePhoneCall" size="24" />
+        <span class="material-icons">Téléphone</span>
+      </button>
+      <a
+        class="btn btn-sm btn-outline btn-success flex items-center gap-1"
+        [href]="'https://wa.me/' + p.sellerWhatsapp"
+        target="_blank"
+      >
+        <ng-icon name="faBrandWhatsapp" size="24" />
+        <span class="material-icons">WhatsApp</span>
+      </a>
+    </div>
+  </div>
+</div>
+}

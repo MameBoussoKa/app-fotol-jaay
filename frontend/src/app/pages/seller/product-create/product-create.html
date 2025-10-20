@@ -1,0 +1,288 @@
+<div class="max-w-4xl mx-auto">
+  <div class="mb-8">
+    <h2 class="text-3xl font-bold text-center mb-2">Créer un nouveau produit</h2>
+    <p class="text-center text-base-content/70">Remplissez les informations de votre produit</p>
+  </div>
+
+  <form [formGroup]="productForm" (ngSubmit)="onSubmit()" class="space-y-8">
+    <!-- Section Informations générales -->
+    <div class="card bg-base-100 shadow-lg">
+      <div class="card-body">
+        <h3 class="card-title text-lg mb-4">
+          <span class="text-primary">📝</span> Informations générales
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text font-medium">Titre du produit *</span>
+            </label>
+            <input
+              type="text"
+              placeholder="Ex: iPhone 13 Pro Max 256GB"
+              class="input input-bordered w-full focus:outline-0"
+              formControlName="title"
+            />
+          </div>
+
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text font-medium">Catégorie *</span>
+            </label>
+            <select
+              class="select select-bordered w-full focus:outline-0"
+              formControlName="categoryId"
+            >
+              <option disabled value="">Choisir une catégorie</option>
+              <option *ngFor="let category of categories" [value]="category.id">
+                {{ category.name }}
+              </option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-control w-full">
+          <label class="label">
+            <span class="label-text font-medium">Description détaillée *</span>
+          </label>
+          <textarea
+            class="textarea textarea-bordered h-32 w-full focus:outline-0"
+            placeholder="Décrivez votre produit en détail : état, caractéristiques, défauts éventuels, etc."
+            formControlName="description"
+          ></textarea>
+          <label class="label">
+            <span class="label-text-alt text-base-content/60"
+              >Soyez précis pour attirer plus d'acheteurs</span
+            >
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section Prix et contact -->
+    <div class="card bg-base-100 shadow-lg">
+      <div class="card-body">
+        <h3 class="card-title text-lg mb-4">
+          <span class="text-primary">💰</span> Prix et contact
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text font-medium">Prix (FCFA) *</span>
+            </label>
+            <input
+              type="number"
+              placeholder="150000"
+              class="input input-bordered w-full focus:outline-0"
+              min="0"
+              formControlName="price"
+            />
+          </div>
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text font-medium">Téléphone *</span>
+            </label>
+            <input
+              type="tel"
+              placeholder="+225 01 02 03 04 05"
+              class="input input-bordered w-full focus:outline-0"
+              formControlName="phone"
+            />
+          </div>
+
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text font-medium">WhatsApp</span>
+            </label>
+            <input
+              type="tel"
+              placeholder="+225 01 02 03 04 05"
+              class="input input-bordered w-full focus:outline-0"
+              formControlName="whatsapp"
+            />
+            <label class="label">
+              <span class="label-text-alt text-base-content/60"
+                >Optionnel, même numéro si vide</span
+              >
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section État et localisation -->
+    <div class="card bg-base-100 shadow-lg">
+      <div class="card-body">
+        <h3 class="card-title text-lg mb-4">
+          <span class="text-primary">📍</span> État et localisation
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text font-medium">État du produit *</span>
+            </label>
+            <select
+              class="select select-bordered w-full focus:outline-0"
+              formControlName="condition"
+            >
+              <option disabled value="">Choisir l'état</option>
+              <option *ngFor="let condition of productConditions" [value]="condition.value">
+                {{ condition.label }}
+              </option>
+            </select>
+          </div>
+
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text font-medium">Localisation *</span>
+            </label>
+            <select
+              class="select select-bordered w-full focus:outline-0"
+              formControlName="location"
+            >
+              <option disabled value="">Choisir la ville</option>
+              <option *ngFor="let city of senegalCities" [value]="city.value">
+                {{ city.label }}
+              </option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section Photos -->
+    <div class="card bg-base-100 shadow-lg">
+      <div class="card-body">
+        <h3 class="card-title text-lg mb-4">
+          <span class="text-primary">📷</span> Photos du produit
+          <span class="badge badge-primary ml-2">{{ capturedPhotos.length }}/6</span>
+        </h3>
+
+        <!-- Bouton pour ouvrir la caméra -->
+        <div class="mb-6">
+          <button
+            type="button"
+            class="btn btn-primary btn-lg w-full md:w-auto"
+            (click)="openCamera()"
+            [disabled]="capturedPhotos.length >= 6"
+          >
+            <span class="text-lg">📷</span>
+            Prendre des photos @if (capturedPhotos.length < 6) {
+            <span class="badge badge-secondary ml-2"
+              >{{ 6 - capturedPhotos.length }} restantes</span
+            >
+            }
+          </button>
+        </div>
+
+        <!-- Modal de capture photo -->
+        @if (showCamera) {
+        <div class="modal modal-open">
+          <div class="modal-box max-w-2xl">
+            <h3 class="font-bold text-lg mb-4">📷 Capturer une photo</h3>
+
+            <!-- Aperçu de la caméra -->
+            <div class="relative mb-4 bg-black rounded-lg overflow-hidden">
+              <video #cameraVideo class="w-full h-64 object-cover" autoplay playsinline></video>
+              <canvas #photoCanvas class="hidden"></canvas>
+
+              <!-- Guide de cadrage -->
+              <div
+                class="absolute inset-0 border-2 border-dashed border-white/50 rounded-lg pointer-events-none"
+              >
+                <div
+                  class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-32 h-32 border-2 border-white rounded-full"
+                ></div>
+              </div>
+            </div>
+
+            <p class="text-sm text-base-content/70 mb-4 text-center">
+              Positionnez votre produit dans le cadre et prenez la photo
+            </p>
+
+            <!-- Boutons de contrôle -->
+            <div class="flex gap-2 justify-end">
+              <button
+                type="button"
+                class="btn btn-success"
+                (click)="capturePhoto()"
+                [disabled]="isCapturing"
+              >
+                @if (isCapturing) {
+                <span class="loading loading-spinner loading-sm"></span>
+                Capture en cours... } @else { 📸 Prendre la photo }
+              </button>
+              <button type="button" class="btn btn-ghost" (click)="closeCamera()">Annuler</button>
+            </div>
+          </div>
+        </div>
+        }
+
+        <!-- Grille des photos capturées -->
+        @if (capturedPhotos.length > 0) {
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-6">
+          @for (photo of capturedPhotos; track photo.id) {
+          <div class="relative group card bg-base-200">
+            <figure class="px-2 pt-2">
+              <img
+                [src]="photo.url"
+                [alt]="'Photo ' + photo.id"
+                class="w-full h-20 object-cover rounded-lg"
+              />
+            </figure>
+            <div class="card-body p-2">
+              <div class="flex justify-between items-center">
+                <span class="text-xs font-medium">Photo {{ photo.id }}</span>
+                <button
+                  type="button"
+                  class="btn btn-circle btn-xs btn-error opacity-0 group-hover:opacity-100 transition-opacity"
+                  (click)="removePhoto(photo.id)"
+                >
+                  ✕
+                </button>
+              </div>
+            </div>
+          </div>
+          }
+        </div>
+        } @if (capturedPhotos.length === 0) {
+        <div
+          class="text-center py-12 text-base-content/50 border-2 border-dashed border-base-300 rounded-lg mt-4"
+        >
+          <div class="text-6xl mb-4">📷</div>
+          <h4 class="font-medium mb-2">Aucune photo capturée</h4>
+          <p class="text-sm">Les photos aident les acheteurs à voir votre produit</p>
+          <p class="text-sm text-primary font-medium mt-2">
+            Ajoutez au moins 1 photo pour une meilleure visibilité
+          </p>
+        </div>
+        }
+      </div>
+    </div>
+
+    <!-- Boutons d'action -->
+    <div class="card bg-base-100 shadow-lg">
+      <div class="card-body">
+        <div class="flex flex-col sm:flex-row gap-4 justify-end">
+          <button type="button" class="btn btn-ghost">Annuler</button>
+          <button
+            type="submit"
+            class="btn btn-primary btn-lg"
+            [disabled]="productForm.invalid || capturedPhotos.length === 0 || isSubmitting"
+          >
+            <span *ngIf="isSubmitting" class="loading loading-spinner loading-sm"></span>
+            🚀 Publier le produit
+          </button>
+        </div>
+
+        @if (capturedPhotos.length === 0) {
+        <p class="text-sm text-warning mt-2 text-center">
+          ⚠️ Au moins une photo est requise pour publier votre produit
+        </p>
+        }
+      </div>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,167 @@
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <!-- Stats Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <!-- Total Products -->
+    <div class="bg-white rounded-lg shadow p-6">
+      <div class="flex items-center">
+        <div class="flex-shrink-0">
+          <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
+            <i class="fas fa-box text-white text-sm"></i>
+          </div>
+        </div>
+        <div class="ml-4">
+          <p class="text-sm font-medium text-gray-600">Total Produits</p>
+          <p class="text-2xl font-bold text-gray-900">{{ stats().totalProducts }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pending Products -->
+    <div class="bg-white rounded-lg shadow p-6">
+      <div class="flex items-center">
+        <div class="flex-shrink-0">
+          <div class="w-8 h-8 bg-yellow-500 rounded-full flex items-center justify-center">
+            <i class="fas fa-clock text-white text-sm"></i>
+          </div>
+        </div>
+        <div class="ml-4">
+          <p class="text-sm font-medium text-gray-600">En Attente</p>
+          <p class="text-2xl font-bold text-gray-900">{{ stats().pendingProducts }}</p>
+          <p class="text-xs text-gray-500">{{ getPendingPercentage() }}% du total</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Approved Products -->
+    <div class="bg-white rounded-lg shadow p-6">
+      <div class="flex items-center">
+        <div class="flex-shrink-0">
+          <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center">
+            <i class="fas fa-check text-white text-sm"></i>
+          </div>
+        </div>
+        <div class="ml-4">
+          <p class="text-sm font-medium text-gray-600">Approuvés</p>
+          <p class="text-2xl font-bold text-gray-900">{{ stats().approvedProducts }}</p>
+          <p class="text-xs text-gray-500">{{ getApprovedPercentage() }}% du total</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Total Users -->
+    <div class="bg-white rounded-lg shadow p-6">
+      <div class="flex items-center">
+        <div class="flex-shrink-0">
+          <div class="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center">
+            <i class="fas fa-users text-white text-sm"></i>
+          </div>
+        </div>
+        <div class="ml-4">
+          <p class="text-sm font-medium text-gray-600">Utilisateurs Actifs</p>
+          <p class="text-2xl font-bold text-gray-900">{{ stats().activeUsers }}</p>
+          <p class="text-xs text-gray-500">{{ getActiveUsersPercentage() }}% du total</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="bg-white rounded-lg shadow mb-8">
+    <div class="px-6 py-4 border-b border-gray-200">
+      <h3 class="text-lg font-medium text-gray-900">Actions Rapides</h3>
+    </div>
+    <div class="p-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <a
+          routerLink="/admin/products"
+          class="flex items-center p-4 bg-yellow-50 rounded-lg hover:bg-yellow-100 transition-colors"
+        >
+          <i class="fas fa-clock text-yellow-600 mr-3"></i>
+          <div>
+            <p class="font-medium text-gray-900">Produits en Attente</p>
+            <p class="text-sm text-gray-600">Approuver ou rejeter</p>
+          </div>
+        </a>
+
+        <a
+          routerLink="/admin/products"
+          class="flex items-center p-4 bg-green-50 rounded-lg hover:bg-green-100 transition-colors"
+        >
+          <i class="fas fa-check-circle text-green-600 mr-3"></i>
+          <div>
+            <p class="font-medium text-gray-900">Produits Approuvés</p>
+            <p class="text-sm text-gray-600">Gérer les produits</p>
+          </div>
+        </a>
+
+        <a
+          routerLink="/admin/categories"
+          class="flex items-center p-4 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors"
+        >
+          <i class="fas fa-tags text-blue-600 mr-3"></i>
+          <div>
+            <p class="font-medium text-gray-900">Catégories</p>
+            <p class="text-sm text-gray-600">Gérer les catégories</p>
+          </div>
+        </a>
+
+        <a
+          routerLink="/admin/users"
+          class="flex items-center p-4 bg-purple-50 rounded-lg hover:bg-purple-100 transition-colors"
+        >
+          <i class="fas fa-users text-purple-600 mr-3"></i>
+          <div>
+            <p class="font-medium text-gray-900">Utilisateurs</p>
+            <p class="text-sm text-gray-600">Gérer les comptes</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Activity -->
+  <div class="bg-white rounded-lg shadow">
+    <div class="px-6 py-4 border-b border-gray-200">
+      <h3 class="text-lg font-medium text-gray-900">Activité Récente</h3>
+    </div>
+    <div class="p-6">
+      <div class="space-y-4">
+        <div class="flex items-center space-x-4">
+          <div class="flex-shrink-0">
+            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+              <i class="fas fa-check text-green-600 text-sm"></i>
+            </div>
+          </div>
+          <div class="flex-1">
+            <p class="text-sm font-medium text-gray-900">Produit "iPhone 15 Pro" approuvé</p>
+            <p class="text-xs text-gray-500">Il y a 2 heures</p>
+          </div>
+        </div>
+
+        <div class="flex items-center space-x-4">
+          <div class="flex-shrink-0">
+            <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center">
+              <i class="fas fa-times text-red-600 text-sm"></i>
+            </div>
+          </div>
+          <div class="flex-1">
+            <p class="text-sm font-medium text-gray-900">Produit "Télévision 4K" rejeté</p>
+            <p class="text-xs text-gray-500">Il y a 3 heures</p>
+          </div>
+        </div>
+
+        <div class="flex items-center space-x-4">
+          <div class="flex-shrink-0">
+            <div class="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center">
+              <i class="fas fa-user-slash text-orange-600 text-sm"></i>
+            </div>
+          </div>
+          <div class="flex-1">
+            <p class="text-sm font-medium text-gray-900">Utilisateur suspendu</p>
+            <p class="text-xs text-gray-500">Il y a 5 heures</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

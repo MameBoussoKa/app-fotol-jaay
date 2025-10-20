@@ -1,0 +1,90 @@
+<div class="navbar bg-base-100 shadow-lg">
+  <div class="navbar-start">
+    <div class="dropdown">
+      <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-5 w-5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M4 6h16M4 12h8m-8 6h16"
+          />
+        </svg>
+      </div>
+      <ul
+        tabindex="0"
+        class="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 rounded-box w-52"
+      >
+        <li><a routerLink="/">Home</a></li>
+        <li *ngIf="authService.isAuthenticated() && authService.isVendor()">
+          <a routerLink="/seller">Seller Dashboard</a>
+        </li>
+        <li
+          *ngIf="
+            authService.isAuthenticated() && (authService.isAdmin() || authService.isModerator())
+          "
+        >
+          <a routerLink="/admin">Admin Panel</a>
+        </li>
+      </ul>
+    </div>
+    <a routerLink="/" class="btn btn-ghost text-xl flex items-center gap-2" title="FotolJay">
+      <!-- <img src="/assets/logo-fotoljay.svg" alt="FotolJay" class="h-6 w-auto" /> -->
+      <span class="font-semibold">FotolJay</span>
+    </a>
+  </div>
+  <div class="navbar-center hidden lg:flex">
+    <ul class="menu menu-horizontal px-1">
+      <li><a routerLink="/">Accueil</a></li>
+      <li>
+        <a routerLink="/seller">Vendre</a>
+      </li>
+      <li *ngIf="authService.isAuthenticated() && authService.isVendor()">
+        <a routerLink="/seller">Seller Dashboard</a>
+      </li>
+      <li
+        *ngIf="
+          authService.isAuthenticated() && (authService.isAdmin() || authService.isModerator())
+        "
+      >
+        <a routerLink="/admin">Admin Panel</a>
+      </li>
+    </ul>
+  </div>
+  <div class="navbar-end">
+    <div class="dropdown dropdown-end" *ngIf="authService.currentUser$ | async as user">
+      <div tabindex="0" role="button" class="btn btn-ghost btn-circle avatar">
+        <div
+          class="w-10 rounded-full bg-primary text-primary-content flex items-center justify-center"
+        >
+          {{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }}
+        </div>
+      </div>
+      <ul
+        tabindex="0"
+        class="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 rounded-box w-52"
+      >
+        <li class="menu-title">
+          <span>{{ user.firstName }} {{ user.lastName }}</span>
+        </li>
+        <li>
+          <a>{{ user.email }}</a>
+        </li>
+        <li>
+          <a>Role: {{ user.role }}</a>
+        </li>
+        <li><a (click)="logout()">Logout</a></li>
+      </ul>
+    </div>
+    <div *ngIf="!(authService.currentUser$ | async)">
+      <a routerLink="/auth/login" class="btn btn-ghost">Login</a>
+      <a routerLink="/auth/register" class="btn btn-primary">Register</a>
+    </div>
+  </div>
+</div>

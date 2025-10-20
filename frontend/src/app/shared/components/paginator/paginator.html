@@ -1,0 +1,18 @@
+<div class="flex justify-center items-center space-x-2 mt-6">
+  <button class="btn btn-sm" [disabled]="currentPage() === 1" (click)="prevPage()">
+    Précédent
+  </button>
+
+  <button
+    *ngFor="let page of pages"
+    class="btn btn-sm"
+    [class.btn-primary]="page === currentPage()"
+    (click)="goToPage(page)"
+  >
+    {{ page }}
+  </button>
+
+  <button class="btn btn-sm" [disabled]="currentPage() === totalPages" (click)="nextPage()">
+    Suivant
+  </button>
+</div>

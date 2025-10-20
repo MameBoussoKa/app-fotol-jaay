@@ -1,0 +1,194 @@
+// This is your Prisma schema file
+// Learn more: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  USER
+  VENDOR
+  VIP
+  MODERATOR
+  ADMIN
+}
+
+enum ProductStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  EXPIRED
+}
+
+enum ProductCondition {
+  NEW
+  USED
+  REFURBISHED
+  DAMAGED
+}
+
+enum SenegalCity {
+  DAKAR
+  SAINT_LOUIS
+  ZIGUINCHOR
+  KAOLACK
+  THIES
+  LOUGA
+  TAMBACOUNDA
+  KEDOUGOU
+  KOLDA
+  FATICK
+  DIOURBEL
+  MATAM
+  KAFFRINE
+  SEDHIOU
+}
+
+enum NotificationType {
+  REPUBLISH_REMINDER
+  PRODUCT_APPROVED
+  PRODUCT_REJECTED
+  PRODUCT_EXPIRING
+}
+
+model User {
+  id            String    @id @default(uuid())
+  email         String    @unique
+  password      String
+  firstName     String
+  lastName      String
+  phone         String?
+  address       String?
+  role          UserRole  @default(USER)
+  isActive      Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Relations
+  products      Product[]
+  notifications Notification[]
+  
+  @@map("users")
+}
+
+model Product {
+  id              String           @id @default(uuid())
+  title           String
+  description     String           @db.Text
+  price           Float?
+  condition       ProductCondition @default(NEW)
+  location        SenegalCity?
+  publishedAt     DateTime         @default(now())
+  expiresAt       DateTime?        // Date d'expiration (1 semaine après publication) - nullable until approval
+  status          ProductStatus    @default(PENDING)
+  isVip           Boolean          @default(false)
+  viewCount       Int              @default(0)
+  
+  // Vendeur
+  userId          String
+  user            User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Catégorie optionnelle
+  categoryId      String?
+  category        Category?     @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  
+  // Relations
+  photos          Photo[]
+  moderationLogs  ModerationLog[]
+  
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([status, isVip, publishedAt])
+  @@index([userId])
+  @@index([categoryId])
+  @@index([expiresAt])
+  @@map("products")
+}
+
+model Category {
+  id         String    @id @default(uuid())
+  name       String    @unique
+  products   Product[]
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@map("categories")
+}
+
+model Photo {
+  id          String   @id @default(uuid())
+  url         String   // URL de la photo stockée
+  filename    String   // Nom du fichier
+  mimeType    String   // Type MIME (image/jpeg, image/png, etc.)
+  size        Int      // Taille en bytes
+  order       Int      @default(0) // Ordre d'affichage des photos
+  
+  productId   String
+  product     Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  
+  createdAt   DateTime @default(now())
+
+  @@index([productId])
+  @@map("photos")
+}
+
+model ModerationLog {
+  id          String        @id @default(uuid())
+  action      ProductStatus // APPROVED ou REJECTED
+  reason      String?       @db.Text
+  moderatorId String
+  
+  productId   String
+  product     Product       @relation(fields: [productId], references: [id], onDelete: Cascade)
+  
+  createdAt   DateTime      @default(now())
+
+  @@index([productId])
+  @@index([moderatorId])
+  @@map("moderation_logs")
+}
+
+model Notification {
+  id        String           @id @default(uuid())
+  type      NotificationType
+  title     String
+  message   String           @db.Text
+  isRead    Boolean          @default(false)
+  
+  userId    String
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Référence optionnelle au produit concerné
+  productId String?
+  
+  createdAt DateTime         @default(now())
+  readAt    DateTime?
+
+  @@index([userId, isRead])
+  @@index([createdAt])
+  @@map("notifications")
+}
+
+model Settings {
+  id                      String   @id @default(uuid())
+  key                     String   @unique
+  value                   String
+  description             String?
+  
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+
+  @@map("settings")
+}
+
+// Exemple de settings possibles :
+// - PRODUCT_EXPIRATION_DAYS: 7
+// - REPUBLISH_REMINDER_DAYS: 5
+// - VIP_PRIORITY_BOOST: 10
+// - MAX_PHOTOS_PER_PRODUCT: 6

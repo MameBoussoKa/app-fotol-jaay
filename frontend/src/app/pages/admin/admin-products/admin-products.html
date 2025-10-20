@@ -1,0 +1,161 @@
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <!-- Loading State -->
+  <div *ngIf="isLoading()" class="flex justify-center py-8">
+    <span class="loading loading-spinner loading-lg"></span>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="errorMessage()" class="alert alert-error mb-6">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      class="stroke-current shrink-0 h-6 w-6"
+      fill="none"
+      viewBox="0 0 24 24"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"
+      />
+    </svg>
+    <span>{{ errorMessage() }}</span>
+  </div>
+
+  <!-- Filters -->
+  <div class="bg-white rounded-lg shadow p-6 mb-6">
+    <div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
+      <div class="flex flex-wrap gap-2">
+        <button
+          (click)="onStatusFilterChange('all')"
+          [class]="statusFilter() === 'all' ? 'btn btn-primary' : 'btn btn-outline'"
+          class="btn"
+        >
+          Tous
+        </button>
+        <button
+          (click)="onStatusFilterChange('PENDING')"
+          [class]="statusFilter() === 'PENDING' ? 'btn btn-warning' : 'btn btn-outline btn-warning'"
+          class="btn"
+        >
+          En attente
+        </button>
+        <button
+          (click)="onStatusFilterChange('APPROVED')"
+          [class]="
+            statusFilter() === 'APPROVED' ? 'btn btn-success' : 'btn btn-outline btn-success'
+          "
+          class="btn"
+        >
+          Approuvés
+        </button>
+        <button
+          (click)="onStatusFilterChange('REJECTED')"
+          [class]="statusFilter() === 'REJECTED' ? 'btn btn-error' : 'btn btn-outline btn-error'"
+          class="btn"
+        >
+          Rejetés
+        </button>
+      </div>
+
+      <!-- Search -->
+      <div class="w-full sm:w-auto">
+        <input
+          type="text"
+          placeholder="Rechercher un produit..."
+          class="input input-bordered w-full sm:w-64"
+          [(ngModel)]="searchTerm"
+          (input)="onSearchChange(searchTerm())"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- Products List -->
+  <div class="space-y-6">
+    @for (product of filteredProducts(); track product.id) {
+    <div class="bg-white rounded-lg shadow overflow-hidden">
+      <div class="p-6">
+        <div class="flex items-start space-x-6">
+          <!-- Product Image -->
+          <div class="flex-shrink-0">
+            <img
+              [src]="product.photos[0]?.url || '/assets/placeholder.jpg'"
+              [alt]="product.title"
+              class="w-24 h-24 object-cover rounded-lg"
+            />
+          </div>
+
+          <!-- Product Details -->
+          <div class="flex-1">
+            <div class="flex items-start justify-between">
+              <div>
+                <h3 class="text-xl font-semibold text-gray-900">{{ product.title }}</h3>
+                <p class="text-gray-600 mt-1">{{ product.description }}</p>
+                <div class="flex items-center space-x-4 mt-2">
+                  <span class="text-lg font-bold text-primary">{{ product.price }}€</span>
+                  <span class="badge badge-neutral">{{
+                    product.category?.name || 'Sans catégorie'
+                  }}</span>
+                  <span [class]="getStatusBadgeClass(product.status)">{{
+                    getStatusText(product.status)
+                  }}</span>
+                </div>
+                <div class="text-sm text-gray-500 mt-2">
+                  Vendeur: {{ product.user?.firstName }} {{ product.user?.lastName }}
+                </div>
+                <div class="text-sm text-gray-500">
+                  Créé le {{ product.createdAt | date : 'dd/MM/yyyy à HH:mm' }}
+                </div>
+                @if (product.rejectionReason) {
+                <div class="text-sm text-red-600 mt-1">
+                  Raison du rejet: {{ product.rejectionReason }}
+                </div>
+                }
+              </div>
+
+              <!-- Actions -->
+              <div class="flex flex-col space-y-2">
+                @if (product.status === 'PENDING') {
+                <button (click)="approveProduct(product.id)" class="btn btn-success btn-sm">
+                  Approuver
+                </button>
+                <button (click)="rejectProduct(product.id)" class="btn btn-error btn-sm">
+                  Rejeter
+                </button>
+                } @if (product.status === 'APPROVED') {
+                <span class="text-green-600 font-medium">Approuvé</span>
+                } @if (product.status === 'REJECTED') {
+                <span class="text-red-600 font-medium">Rejeté</span>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    } @empty {
+    <div class="bg-white rounded-lg shadow p-8 text-center">
+      <div class="text-gray-500">
+        <svg
+          class="mx-auto h-12 w-12 text-gray-400"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-5.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 003.586 13H3"
+          />
+        </svg>
+        <h3 class="mt-2 text-sm font-medium text-gray-900">Aucun produit trouvé</h3>
+        <p class="mt-1 text-sm text-gray-500">
+          Il n'y a pas de produits correspondant aux critères de recherche.
+        </p>
+      </div>
+    </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,40 @@
+<div class="filters mb-6 p-4 bg-base-200 rounded-lg">
+  <h2 class="text-xl font-bold mb-4">Filtres</h2>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div>
+      <label class="block text-sm font-medium mb-1">Rechercher</label>
+      <input
+        type="text"
+        [(ngModel)]="searchTerm"
+        (input)="onSearch()"
+        placeholder="Titre ou description..."
+        class="input input-bordered w-full"
+      />
+    </div>
+    <div>
+      <label class="block text-sm font-medium mb-1">Type</label>
+      <select [(ngModel)]="isVip" (change)="onFilterChange()" class="select select-bordered w-full">
+        <option [ngValue]="null">Tous</option>
+        <option [ngValue]="true">VIP</option>
+        <option [ngValue]="false">Non VIP</option>
+      </select>
+    </div>
+    <div>
+      <label class="block text-sm font-medium mb-1">Date de publication</label>
+      <input type="date" [(ngModel)]="publishDate" class="input input-bordered w-full" />
+    </div>
+  </div>
+</div>
+
+<div class="product-list grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+  @for (product of products; track product.id) {
+  <app-product-card [product]="product"></app-product-card>
+  }
+</div>
+
+<app-paginator
+  [totalItems]="totalProducts"
+  [itemsPerPage]="itemsPerPage"
+  [currentPage]="currentPage"
+  (pageChange)="onPageChange($event)"
+></app-paginator>

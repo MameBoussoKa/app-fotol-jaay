@@ -1,0 +1,35 @@
+<div class="container mx-auto p-6">
+  <h1 class="text-3xl font-bold mb-6">Mes produits</h1>
+
+  @if (isLoading) {
+    <div class="flex justify-center py-12">
+      <span class="loading loading-spinner loading-lg"></span>
+    </div>
+  } @else {
+    <div class="mb-6">
+      <button class="btn btn-primary" (click)="goToCreate()">Créer un produit</button>
+    </div>
+
+    @if (products.length === 0) {
+      <div class="text-center py-12">
+        <p>Aucun produit trouvé</p>
+      </div>
+    } @else {
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        @for (product of products; track product.id) {
+          <div class="card bg-base-100 shadow-xl">
+            <div class="card-body">
+              <h3 class="card-title">{{ product.title }}</h3>
+              <p class="text-primary font-bold">{{ product.price }} FCFA</p>
+              <p>Status: {{ product.status }}</p>
+              <div class="card-actions justify-end">
+                <button class="btn btn-sm">Modifier</button>
+                <button class="btn btn-sm btn-error">Supprimer</button>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  }
+</div>

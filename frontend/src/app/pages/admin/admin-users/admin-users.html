@@ -1,0 +1,142 @@
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <!-- Loading State -->
+  <div *ngIf="isLoading()" class="flex justify-center py-8">
+    <span class="loading loading-spinner loading-lg"></span>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="errorMessage()" class="alert alert-error mb-6">
+    <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+    </svg>
+    <span>{{ errorMessage() }}</span>
+  </div>
+
+  <!-- Filters -->
+  <div class="bg-white rounded-lg shadow p-6 mb-6">
+    <div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
+      <div class="flex flex-wrap gap-2">
+        <button
+          (click)="onRoleFilterChange('all')"
+          [class]="roleFilter() === 'all' ? 'btn btn-primary' : 'btn btn-outline'"
+          class="btn">
+          Tous
+        </button>
+        <button
+          (click)="onRoleFilterChange('ADMIN')"
+          [class]="roleFilter() === 'ADMIN' ? 'btn btn-primary' : 'btn btn-outline btn-primary'"
+          class="btn">
+          Admins
+        </button>
+        <button
+          (click)="onRoleFilterChange('MODERATOR')"
+          [class]="roleFilter() === 'MODERATOR' ? 'btn btn-secondary' : 'btn btn-outline btn-secondary'"
+          class="btn">
+          Modérateurs
+        </button>
+        <button
+          (click)="onRoleFilterChange('VENDOR')"
+          [class]="roleFilter() === 'VENDOR' ? 'btn btn-accent' : 'btn btn-outline btn-accent'"
+          class="btn">
+          Vendeurs
+        </button>
+        <button
+          (click)="onRoleFilterChange('USER')"
+          [class]="roleFilter() === 'USER' ? 'btn btn-neutral' : 'btn btn-outline btn-neutral'"
+          class="btn">
+          Utilisateurs
+        </button>
+      </div>
+
+      <!-- Search -->
+      <div class="w-full sm:w-auto">
+        <input
+          type="text"
+          placeholder="Rechercher un utilisateur..."
+          class="input input-bordered w-full sm:w-64"
+          [(ngModel)]="searchTerm"
+          (input)="onSearchChange(searchTerm())">
+      </div>
+    </div>
+  </div>
+
+  <!-- Users Table -->
+  <div class="bg-white rounded-lg shadow overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="table table-zebra w-full">
+        <thead>
+          <tr>
+            <th>Utilisateur</th>
+            <th>Email</th>
+            <th>Rôle</th>
+            <th>Date d'inscription</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (user of filteredUsers(); track user.id) {
+          <tr>
+            <td>
+              <div class="flex items-center space-x-3">
+                <div class="avatar placeholder">
+                  <div class="bg-neutral-focus text-neutral-content rounded-full w-10">
+                    <span class="text-xs">{{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }}</span>
+                  </div>
+                </div>
+                <div>
+                  <div class="font-bold">{{ user.firstName }} {{ user.lastName }}</div>
+                </div>
+              </div>
+            </td>
+            <td>{{ user.email }}</td>
+            <td>
+              <span [class]="getRoleBadgeClass(user.role)">
+                {{ getRoleText(user.role) }}
+              </span>
+            </td>
+            <td>{{ user.createdAt | date:'dd/MM/yyyy' }}</td>
+            <td>
+              <div class="dropdown dropdown-left">
+                <div tabindex="0" role="button" class="btn btn-ghost btn-sm">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z" />
+                  </svg>
+                </div>
+                <ul tabindex="0" class="dropdown-content z-[1] menu p-2 shadow bg-base-100 rounded-box w-52">
+                  <li *ngIf="user.role !== 'ADMIN'">
+                    <a (click)="updateUserRole(user.id, 'ADMIN')">Promouvoir Admin</a>
+                  </li>
+                  <li *ngIf="user.role !== 'MODERATOR'">
+                    <a (click)="updateUserRole(user.id, 'MODERATOR')">Promouvoir Modérateur</a>
+                  </li>
+                  <li *ngIf="user.role !== 'VENDOR'">
+                    <a (click)="updateUserRole(user.id, 'VENDOR')">Promouvoir Vendeur</a>
+                  </li>
+                  <li *ngIf="user.role !== 'USER'">
+                    <a (click)="updateUserRole(user.id, 'USER')">Rétrograder Utilisateur</a>
+                  </li>
+                  <li><a (click)="deleteUser(user.id)" class="text-error">Supprimer</a></li>
+                </ul>
+              </div>
+            </td>
+          </tr>
+          } @empty {
+          <tr>
+            <td colspan="5" class="text-center py-8">
+              <div class="text-gray-500">
+                <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z" />
+                </svg>
+                <h3 class="mt-2 text-sm font-medium text-gray-900">Aucun utilisateur trouvé</h3>
+                <p class="mt-1 text-sm text-gray-500">
+                  Il n'y a pas d'utilisateurs correspondant aux critères de recherche.
+                </p>
+              </div>
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

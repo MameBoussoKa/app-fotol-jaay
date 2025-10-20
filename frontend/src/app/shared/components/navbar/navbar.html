@@ -1,0 +1,30 @@
+<div class="navbar bg-base-100 shadow-sm container mx-auto mb-8">
+  <div class="flex-1">
+    <a class="btn btn-ghost text-xl" routerLink="/"><ng-icon name="faBrandSellcast" /> FotolJay</a>
+  </div>
+  <div class="flex-none">
+    <ul class="menu menu-horizontal px-1 items-center">
+      <li><a routerLink="/seller">Vendre</a></li>
+      <li><a routerLink="/login">Connexion / Inscription</a></li>
+      <li>
+        <details class="dropdown">
+          <summary tabindex="0" role="button" class="btn btn-ghost btn-circle avatar">
+            <div class="w-6 rounded-full">
+              <img
+                src="https://img.daisyui.com/images/profile/demo/batperson@192.webp"
+                alt="Profile"
+              />
+            </div>
+          </summary>
+          <ul
+            tabindex="0"
+            class="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1] w-52 p-2 shadow"
+          >
+            <li><a>Profil</a></li>
+            <li><a>Déconnexion</a></li>
+          </ul>
+        </details>
+      </li>
+    </ul>
+  </div>
+</div>

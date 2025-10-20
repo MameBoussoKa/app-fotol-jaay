@@ -1,0 +1,94 @@
+<form
+  class="w-full max-w-sm mx-auto p-6 bg-base-100 rounded-lg shadow-lg flex flex-col gap-4"
+  autocomplete="off"
+  (submit)="onSubmit()"
+>
+  <h2 class="text-2xl font-bold text-center mb-2 text-primary">Inscription</h2>
+  <div class="form-control">
+    <label class="label" for="firstName">
+      <span class="label-text">Prénom</span>
+    </label>
+    <input
+      id="firstName"
+      type="text"
+      class="input input-bordered w-full"
+      placeholder="Entrez votre prénom"
+      required
+      [(ngModel)]="firstName"
+      name="firstName"
+    />
+  </div>
+  <div class="form-control">
+    <label class="label" for="lastName">
+      <span class="label-text">Nom</span>
+    </label>
+    <input
+      id="lastName"
+      type="text"
+      class="input input-bordered w-full"
+      placeholder="Entrez votre nom"
+      required
+      [(ngModel)]="lastName"
+      name="lastName"
+    />
+  </div>
+  <div class="form-control">
+    <label class="label" for="email">
+      <span class="label-text">Email</span>
+    </label>
+    <input
+      id="email"
+      type="email"
+      class="input input-bordered w-full"
+      placeholder="Entrez votre email"
+      required
+      [(ngModel)]="email"
+      name="email"
+    />
+  </div>
+  <div class="form-control">
+    <label class="label" for="role">
+      <span class="label-text">Rôle</span>
+    </label>
+    <select id="role" class="select select-bordered w-full" [(ngModel)]="role" name="role" required>
+      <option value="USER">Client</option>
+      <option value="VENDOR">Vendeur</option>
+    </select>
+  </div>
+  <div class="form-control">
+    <label class="label" for="password">
+      <span class="label-text">Mot de passe</span>
+    </label>
+    <input
+      id="password"
+      type="password"
+      class="input input-bordered w-full"
+      placeholder="Entrez votre mot de passe"
+      required
+      [(ngModel)]="password"
+      name="password"
+    />
+  </div>
+  <div class="form-control">
+    <label class="label" for="confirmPassword">
+      <span class="label-text">Confirmer le mot de passe</span>
+    </label>
+    <input
+      id="confirmPassword"
+      type="password"
+      class="input input-bordered w-full"
+      placeholder="Confirmez votre mot de passe"
+      required
+      [(ngModel)]="confirmPassword"
+      name="confirmPassword"
+    />
+  </div>
+  <button type="submit" class="btn btn-primary w-full mt-2" [disabled]="isLoading">
+    @if (!isLoading) { S'inscrire } @else {
+    <span class="loading loading-spinner loading-xs"></span>
+    }
+  </button>
+  <div class="text-center mt-2">
+    <a class="link link-primary text-sm" routerLink="/auth/login">Déjà un compte ? Se connecter</a>
+  </div>
+</form>
